@@ -1,0 +1,33 @@
+<h2>Passenger Details</h2>
+
+<form onsubmit="addP(event)">
+<select id="ship"></select>
+
+<input id="name" placeholder="Passenger Name">
+<input id="seat" placeholder="Seat">
+
+<button>Add</button>
+</form>
+
+<ul id="plist"></ul>
+
+<script>
+let ships = JSON.parse(localStorage.getItem("ships"))||[];
+let passengers = JSON.parse(localStorage.getItem("passengers"))||[];
+
+ships.forEach(s=>{
+ ship.innerHTML += `<option value="${s.id}">${s.name}</option>`;
+});
+
+function addP(e){
+ e.preventDefault();
+ passengers.push({ shipId:ship.value, name:name.value, seat:seat.value });
+ localStorage.setItem("passengers", JSON.stringify(passengers));
+ location.reload();
+}
+
+passengers.forEach(p=>{
+ let ship = ships.find(x=>x.id===p.shipId);
+ plist.innerHTML += `<li>${p.name} — ${ship.name} (${p.shipId}) — seat ${p.seat}</li>`;
+});
+</script>

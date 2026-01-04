@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; font-family: Arial; }
+
+  /* Hamburger button */
+  .menu-btn {
+    width: 30px;
+    cursor: pointer;
+    margin: 16px;
+  }
+
+  .menu-btn div {
+    height: 4px;
+    background: #333;
+    margin: 6px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background: #1f2937;
+    color: white;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+    padding: 20px;
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Three lines -->
+<div class="menu-btn" onclick="toggleMenu()">
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <p>Home</p>
+  <p>About</p>
+  <p>Contact</p>
+</div>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

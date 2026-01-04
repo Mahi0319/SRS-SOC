@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modify Ship</title>
+
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    h2 { margin-bottom: 10px; }
+    label { display: block; margin-top: 10px; }
+    input, select { width: 250px; padding: 5px; }
+    button { margin-top: 15px; padding: 8px 14px; }
+  </style>
+</head>
+
+<body>
+
+  <h2>Modify Ship</h2>
+
+  <!-- Select ship -->
+  <label>Select Ship</label>
+  <select id="shipSelect" onchange="loadShip()">
+    <option value="">-- choose ship --</option>
+  </select>
+
+  <!-- Edit fields -->
+  <label>Ship ID</label>
+  <input id="sid">
+
+  <label>Ship Name</label>
+  <input id="sname">
+
+  <label>From</label>
+  <input id="from">
+
+  <label>To</label>
+  <input id="to">
+
+  <label>Capacity</label>
+  <input id="cap">
+
+  <label>Fare</label>
+  <input id="fare">
+
+  <label>Timings</label>
+  <input id="timings">
+
+  <br>
+
+  <button onclick="updateShip(event)">Update Ship</button>
+
+  <!-- load your JS file -->
+  <script src="project.js"></script>
+
+</body>
+</html>

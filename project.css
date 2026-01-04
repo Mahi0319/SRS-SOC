@@ -1,0 +1,190 @@
+#a{
+    background-image: url(shipmain1.png);
+}
+#b{
+    background-image: url(shipmain1.png);
+}
+#c{
+    background-image: url(shipmain1.png);
+}
+#e{
+    margin: 0;
+     font-family: sans-serif;
+     background-image: url(shipmain1.png);
+}
+
+/* ===== Global ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    overflow-x: hidden;
+    
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    position: fixed;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.4);
+}
+.logo 
+{
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+/* Sidebar links */
+.sidebar a
+ {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.sidebar a:hover 
+{
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    transform: translateX(8px);
+    box-shadow: 0 5px 15px rgba(0,198,255,0.4);
+}
+
+/* ===== Main Content ===== */
+.content 
+{
+    margin-left: 270px;
+    padding: 40px;
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn 
+{
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Cards ===== */
+.card 
+{
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    transition: 0.4s ease;
+}
+
+.card:hover 
+{
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* ===== Headings ===== */
+h1, h2, h3 
+{
+    letter-spacing: 1px;
+}
+
+/* ===== Form Elements ===== */
+input, select 
+{
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255,255,255,0.85);
+}
+
+/* ===== Buttons ===== */
+button
+ {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    transition: 0.4s ease;
+}
+
+button:hover 
+{
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,114,255,0.6);
+}
+
+/* ===== Ticket Section ===== */
+#ticketDetails p 
+{
+    margin: 6px 0;
+    font-size: 16px;
+}
+/* ==== utility =====*/
+.hidden {
+    display: none;
+}
+
+.center 
+{
+    text-align: center;
+    margin-top: 150px;
+}
+
+.btn
+ {
+    display: inline-block;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn:hover
+{
+    transform: scale(1.1);
+}
+/* ===== Print ===== */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    .sidebar, button {
+        display: none;
+    }
+}
+
+
+
+
+

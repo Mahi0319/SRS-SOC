@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/project.js"></script>
+
+<div class="container">
+<button style="float:right" onclick="logout()">Logout</button>
+<h2>Schedule Details</h2>
+
+<div class="card">
+<form onsubmit="saveSchedule(event)">
+<select id="ship"></select>
+<input type="date" id="date">
+<input type="time" id="time">
+<button>Add Schedule</button>
+</form>
+
+<ul id="list"></ul>
+</div>
+</div>
+
+<script>
+fillShipDropdown("ship");
+
+let schedules=get("schedules");
+let ships=get("ships");
+
+function saveSchedule(e){
+ e.preventDefault();
+ addSchedule(ship.value,date.value,time.value);
+ location.reload();
+}
+
+schedules.forEach(s=>{
+ let sh=ships.find(x=>x.id===s.shipId);
+ list.innerHTML += `<li>${sh.name} (${s.shipId}) — ${s.date} ${s.time}</li>`;
+});
+</script>

@@ -1,0 +1,34 @@
+<h2>Available Ships</h2>
+
+<table border="1" id="tbl">
+<thead>
+<tr>
+ <th>ID</th><th>Name</th><th>from</th><th>to</th><th>Capacity</th><th>fair</th><th>timings</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<script>
+let ships = JSON.parse(localStorage.getItem("ships")) || [];
+let body = document.querySelector("#tbl tbody");
+
+ships.forEach((s,i)=>{
+ body.innerHTML += `
+ <tr>
+  <td>${s.id}</td>
+  <td>${s.name}</td>
+  <td>${s.from}</td>
+  <td>${s.to}</td>
+  <td>${s.capacity}</td>
+  <td>${s.fare}</td>
+  <td>${s.timings}</td>
+  <td><button onclick="editShip(${i})">Edit</button></td>
+ </tr>`;
+});
+
+function editShip(i){
+ localStorage.setItem("editIndex", i);
+ window.location.href="modifyship.html";
+}
+</script>
